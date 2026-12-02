@@ -15,13 +15,13 @@ a ⊕ b = min(a, b)          a ⊗ b = a + b
 (X ⊗ Y)[i][j] = min over k of X[i][k] + Y[k][j]
 ```
 
-Because "addition" is now a minimum, there is no subtraction. A structure of that shape is a semiring, and it was proposed as a cryptographic platform precisely because the linear algebra that breaks similar schemes over ordinary rings has no obvious counterpart over it.
+With min-plus addition, `5 ⊕ 3 = 3`. Every `x ≥ 5` gives `5 ⊕ x = 5`, so that result leaves the second input undetermined. Min-plus forms a semiring, and the design paper proposes it as an alternative to ordinary matrix algebra.
 
 **The protocol**, as restated in Kotov and Ushakov section 1.2 (which attributes it to section 2 of the design paper). Public `n × n` tropical matrices `A`, `B` with `A ⊗ B ≠ B ⊗ A`. Alice picks polynomials `p₁`, `p₂` and sends `U = p₁(A) ⊗ p₂(B)`. Bob picks `q₁`, `q₂` and sends `V = q₁(A) ⊗ q₂(B)`. Alice computes `p₁(A) ⊗ V ⊗ p₂(B)`, Bob computes `q₁(A) ⊗ U ⊗ q₂(B)`, and the two agree — because a polynomial in `A` commutes with any other polynomial in `A`.
 
 **The designers' key generation**, as that paper restates it: `n = 10`; entries of `A` and `B` uniform in `[-10¹⁰, 10¹⁰]`; each polynomial's degree uniform in `1..10`; coefficients uniform in `[-1000, 1000]`.
 
-**The security model that was claimed, and what went wrong.** Breaking it means computing `K` from `A`, `B`, `U`, `V`. It suffices to find *any* `X`, `Y` with `X ⊗ A = A ⊗ X`, `Y ⊗ B = B ⊗ Y` and `X ⊗ Y = U` — they need not be Alice's secrets. No algorithm was known for solving such systems over a tropical semiring in general. But a key generator does not produce general instances. At these parameters the powers of a random matrix run away downward so fast that the leading term of each polynomial swallows all the others, and `U` degenerates into `c ⊗ A^⊗ⁱ ⊗ B^⊗ʲ` — recoverable by subtraction. And when that fails, the full system still falls to a small search plus a set of difference constraints.
+**The security model and the later analysis.** Section 2 of the design paper proposes tropical matrices as a way to avoid the ordinary linear-algebra attacks on Stickel’s exchange. Shared-key recovery is the criterion in the subsequent analysis. The heuristic depends on a dominant term for an instance from the specified generator. Kotov and Ushakov report the observed success rates for their parameter sets and samples. Their general method considers particular feasible representations of the public message. These are results about the proposed exchange and tested instances.
 
 The whole algebra is hand-rolled in [`src/tropical/tropical.ts`](src/tropical/tropical.ts), with the protocol in [`protocol.ts`](src/tropical/protocol.ts) and the two attacks in [`heuristic.ts`](src/tropical/heuristic.ts) and [`general.ts`](src/tropical/general.ts). There is no cryptographic library here and there could not be: the algebra *is* the teaching subject, so every operation is meant to be opened and read.
 
@@ -30,7 +30,7 @@ The whole algebra is hand-rolled in [`src/tropical/tropical.ts`](src/tropical/tr
 1. **Min-Plus Arithmetic** — Two small matrices with `⊕` and `⊗` computed cell by cell, with the minimising index shown for whichever cell you pick and every tied minimum reported. Then the paper's own printed matrix and its powers, so you can watch the entries go negative and fall roughly linearly — the observation the first attack is built on.
 2. **The Exchange** — Generate `A`, `B` and four polynomials, see `U` and `V`, and watch both parties compute a key independently. The two keys are compared entry by entry and the verdict is that comparison's result. Four presets: the three parameter rows the paper measured, plus a `3×3` instance small enough to check by hand, with an editor for typing your own.
 3. **The Heuristic Attack** — The eavesdropper's view only. Step the scan through each `(i, j)`, watch the difference matrix `U − A^⊗ⁱ ⊗ B^⊗ʲ` redraw, and see one of them come out as the same number in every cell. Build `X` and `Y` from it, compute `X ⊗ V ⊗ Y`, and compare with the real key. A disclosure shows what happens when the attacker is handed a *different* Alice's message: the scan still fires and still returns a well-formed matrix, and that matrix is not the key.
-4. **Where It Stops Working** — The non-negative preset, where the powers climb instead of falling and the scan finds nothing on any pair. Then, on the same instance, the general attack takes the key anyway.
+4. **Where It Stops Working** — The chosen nonnegative preset illustrates a failed heuristic scan. Min-plus products of nonnegative matrices remain nonnegative. The particular entry trends in the exhibit depend on the chosen matrices.
 5. **The General Attack** — The same instance, solved properly: the chosen cover drawn on the grid of cells, the solved `x` and `y`, `X ⊗ Y` checked against `U`, the recovered key compared with the real one, and a side-by-side showing that `X` is not Alice's `p₁(A)`.
 6. **Many Trials** — N fresh instances per parameter set, run in a Web Worker and cancellable, with the measured success counts shown beside the published percentages and N on screen. Every number is counted, never extrapolated.
 
@@ -54,8 +54,8 @@ Run the exchange, step the scan until it fires, watch a stranger derive your sha
 
 This is the lesson of the lab, and it is not really about tropical algebra.
 
-- **Hardness in general is not hardness where your keys live.** The security argument was that nobody knows how to solve tropical systems. True, and irrelevant: the key generator produces instances with a specific structure, and that structure had an algorithm. The gap between "this problem is hard" and "the instances my generator emits are hard" is where this scheme died.
-- **A degenerate distribution hiding inside a legitimate parameter choice.** Nothing about `[-10¹⁰, 10¹⁰]` matrix entries and `[-1000, 1000]` coefficients looks wrong. But those two ranges together guarantee that the polynomials collapse to single terms, and the collapse is the break. The numbers were chosen for size, not for the relationship between them.
+- **The generator determines which instances the protocol uses.** The design paper discusses the feasibility of specific tropical matrix equations. The later analysis found structure in the instances produced by this generator. Those results concern the proposed exchange.
+- **Dominant terms in the sampled instances.** With matrix entries in `[-10¹⁰, 10¹⁰]` and coefficients in `[-1000, 1000]`, a single term dominated in many sampled instances. The measured rate belongs to that generator, parameter set and sample.
 - **One failed attack read as evidence of security.** Exhibit 4 exists for this. The heuristic drops to about 2% on non-negative parameters, which looks like a fix and is not — the general attack recovers the key on exactly those instances.
 - **"The attack returned something" mistaken for "the attack succeeded."** Exhibit 3's disclosure is the fixture for this. Given the wrong message, the heuristic produces a well-formed matrix satisfying every condition it checks, and that matrix is not the session key. Every verdict in this lab is the result of comparing against the true key, never a self-report.
 
@@ -112,9 +112,9 @@ The paper's own timings — 0.5 to 2.5 seconds per instance — are **not** comp
 ## Sources
 
 - M. Kotov and A. Ushakov, *Analysis of a key exchange protocol based on tropical matrix algebra*, IACR ePrint [2015/852](https://eprint.iacr.org/2015/852). The protocol restatement, the designers' key generation, the heuristic (section 2, with the printed matrix and its powers reproduced here as test vectors) and the general attack (section 3).
-- D. Grigoriev and V. Shpilrain, *Tropical cryptography*, Comm. Algebra 43:2624–2632, 2014; IACR ePrint [2013/012](https://eprint.iacr.org/2013/012). The design paper.
+- D. Grigoriev and V. Shpilrain, *Tropical cryptography*, Communications in Algebra 42(6), 2624–2632 (2014). [DOI](https://doi.org/10.1080/00927872.2013.766827) · [Author’s archived full text](https://shpilrain.ccny.cuny.edu/tropical.pdf). The build brief also records preprint 2013/012.
 
-  **Read honestly:** this lab was built from the analysis paper, which is the one that was read. The design paper was not available to the build and has not been read here, so every statement above about what its authors proposed — the protocol, the parameters, the section numbers — is reported as Kotov and Ushakov restate it, and is attributed that way rather than to a reading of the original. The journal reference is the one printed in the analysis paper's own bibliography; the ePrint identifier comes from this lab's build brief and was not checked against the archive.
+  The original build used Kotov and Ushakov’s analysis. On December 2, 2026, the publisher record confirmed the bibliographic details and the author’s archive confirmed the min-plus definition in §1 and the Stickel-style protocol and design motivation in §2. The implementation notes still identify the parameters as restated by Kotov and Ushakov.
 
 The authors of the attack published their own GAP implementation alongside the paper. This lab does not use it and was not compared against it; the agreement reported above is between this implementation, the values printed in the paper, and the expected values derived independently for the build brief.
 
