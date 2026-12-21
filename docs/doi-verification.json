@@ -1,0 +1,25 @@
+{
+  "checkedUtc": "2026-12-21T15:07:31.241648+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.1080/00927872.2013.766827",
+      "crossrefDoi": "10.1080/00927872.2013.766827",
+      "title": "Tropical Cryptography",
+      "authors": [
+        "Dima Grigoriev",
+        "Vladimir Shpilrain"
+      ],
+      "year": 2014,
+      "publisher": "Informa UK Limited",
+      "venue": "Communications in Algebra 42(6), pp. 2624–2632",
+      "crossrefPages": "2624-2632",
+      "officialSource": "https://www.tandfonline.com/doi/abs/10.1080/00927872.2013.766827",
+      "crossrefSource": "https://api.crossref.org/works/10.1080/00927872.2013.766827",
+      "catalogId": "EP2013-0012",
+      "catalogRowAtCheck": 15522,
+      "citation": "Dima Grigoriev, Vladimir Shpilrain. Tropical Cryptography. Communications in Algebra 42(6), pp. 2624–2632, 2014.",
+      "editionNote": "The visible citation selects the 2014 journal edition. The catalog identity is the 2013 ePrint 2013/012 version of the same work; the versions are distinguished."
+    }
+  ]
+}

@@ -6,7 +6,7 @@
   "description": "Browser-based tropical (min-plus) matrix key exchange at its designers' parameters, with the one-line heuristic and the general cover-and-inequalities attack that recover the shared key run for real, each recovered key compared entry by entry with the true one",
   "scripts": {
     "dev": "vite",
-    "build": "npm run test:maintenance && tsc --noEmit && vite build",
+    "build": "npm run reading:check && npm run test:maintenance && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -14,7 +14,9 @@
     "test:maintenance": "node --test --test-timeout=60000 tests/maintenance-controls.node.mjs",
     "test:a11y": "playwright test",
     "test:claims": "playwright test --project=claims",
-    "test:mutation": "node scripts/mutate.mjs run"
+    "test:mutation": "node scripts/mutate.mjs run",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
