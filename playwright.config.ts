@@ -29,6 +29,9 @@ export default defineConfig({
     // Claims run in one engine: they assert what the page SAYS, which does not
     // vary by browser.
     { name: 'claims', testMatch: /claims\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
+    // The student Challenge runs Python in the page; it is its own project so that the claims
+    // project, which the mutation ledger replays once per mutation, stays as it was.
+    { name: 'challenge', testMatch: /challenge\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {
     // Build before serving: `vite preview` only serves whatever is already in

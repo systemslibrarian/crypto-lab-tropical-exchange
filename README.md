@@ -23,6 +23,8 @@ With min-plus addition, `5 ⊕ 3 = 3`. Every `x ≥ 5` gives `5 ⊕ x = 5`, so t
 
 **The security model and the later analysis.** Section 2 of the design paper proposes tropical matrices as a way to avoid the ordinary linear-algebra attacks on Stickel’s exchange. Shared-key recovery is the criterion in the subsequent analysis. The heuristic depends on a dominant term for an instance from the specified generator. Kotov and Ushakov report the observed success rates for their parameter sets and samples. Their general method considers particular feasible representations of the public message. These are results about the proposed exchange and tested instances.
 
+A **Challenge** tab then asks you to write both attacks yourself in Python, inside the page, and to measure how often they recover the shared key in fresh exchanges at the lab's own 10 × 10 parameters.
+
 The whole algebra is hand-rolled in [`src/tropical/tropical.ts`](src/tropical/tropical.ts), with the protocol in [`protocol.ts`](src/tropical/protocol.ts) and the two attacks in [`heuristic.ts`](src/tropical/heuristic.ts) and [`general.ts`](src/tropical/general.ts). There is no cryptographic library here and there could not be: the algebra *is* the teaching subject, so every operation is meant to be opened and read.
 
 ## Exhibits
@@ -33,8 +35,20 @@ The whole algebra is hand-rolled in [`src/tropical/tropical.ts`](src/tropical/tr
 4. **Where It Stops Working** — The chosen nonnegative preset illustrates a failed heuristic scan. Min-plus products of nonnegative matrices remain nonnegative. The particular entry trends in the exhibit depend on the chosen matrices.
 5. **The General Attack** — The same instance, solved properly: the chosen cover drawn on the grid of cells, the solved `x` and `y`, `X ⊗ Y` checked against `U`, the recovered key compared with the real one, and a side-by-side showing that `X` is not Alice's `p₁(A)`.
 6. **Many Trials** — N fresh instances per parameter set, run in a Web Worker and cancellable, with the measured success counts shown beside the published percentages and N on screen. Every number is counted, never extrapolated.
+7. **Challenge** — write the scan and the general attack yourself in Python, run them in the page against fresh exchanges, and compare your measured success rate with the lab's and the paper's. See [Challenge: recover the shared key](#challenge-recover-the-shared-key).
 
 Several exhibits end with an optional quick check — one prediction, one immediate explanation. The lab is fully usable whether or not you answer them.
+
+## Challenge: recover the shared key
+
+The last tab is a student exercise in Python (kind *Recover*, level *Advanced*). It runs in the page with Pyodide, and the same games run on your own computer with the take-home kit.
+
+- **What your program receives.** Every game runs a new exchange with the lab's own `runExchange`: new `A`, `B` (redrawn until they do not commute) and four new secret polynomials. `oracle.info()` is free, up to 8 calls per game, and returns `A`, `B`, `U`, `V` (10 × 10 lists of whole numbers) and `max_degree` (10). Nothing secret is sent.
+- **What it returns.** `def recover(oracle) -> tuple[list, list, list]` returns `key, X, Y`: three 10 × 10 matrices of whole numbers between −10¹⁵ and 10¹⁵ (10¹⁵ stands in for the tropical infinity). `return ()` gives the game up, which counts as lost.
+- **How a game is won.** All four, checked by the lab's own `checkBreakConditions` and `matEq`: `X ⊗ Y = U`; `X ⊗ A = A ⊗ X`; `Y ⊗ B = B ⊗ Y`; and the key equals, cell by cell, the key Alice and Bob computed. The three break conditions are part of the rule because the key alone can be reached without any idea: in an independent measurement `U ⊗ V` was the shared key in 31 of 3,000 exchanges at the designers' parameters and in 85 of 300 at non-negative entries.
+- **Exercise 1, the scan, at the designers' parameters.** Predicted: about 97 games in 100 (the paper's 97%, this lab's 96.9%). The scan fails, and the worked program returns `()`, mostly when a secret polynomial has degree 1. The starter (`X = A`, `Y = B`) wins none, and a control that splits `U` as `U ⊗ I` instead of scanning wins none, because `U` does not commute with `A`.
+- **Exercise 2, the general attack, at non-negative entries.** The scan wins about 2 games in 100 here. Two shortcuts win a few more: in about 5 exchanges in 100 `U` itself commutes with `A` (so `X = U`, `Y = I` is a true split), and in about 5 others `U` commutes with `B`. A program that tries only these and the scan wins about 1 game in 10 (an independent measurement: 163 of 1,500 exchanges). The worked program solves for all coefficients of `X` and `Y` at once with a cover search and Bellman–Ford over difference constraints. Predicted: every game, because Alice's own coefficients are a solution and any solution gives the key. A control without the cover's equalities wins none.
+- **The kit.** The page offers `tropical-exchange-python-kit.zip`, built from [`python/`](python/): `oracle.py` (an independent Python version of the exchange and the rules, standard library only), `run_game.py`, two starters, two worked solutions, a fixture made by a separate script ([`python/fixtures/tropical-key.json`](python/fixtures/tropical-key.json)) and the kit's own tests. Run `python3 run_game.py starters/heuristic.py` inside the folder.
 
 ## When to Use It
 
@@ -69,10 +83,11 @@ This is the lesson of the lab, and it is not really about tropical algebra.
 npm install
 npm run dev          # http://localhost:5173/crypto-lab-tropical-exchange/
 npm run build        # maintenance controls + typecheck + production build
-npm test             # the unit suite, incl. the paper's printed powers
+npm test             # the Python kit tests, then the unit suite, incl. the paper's printed powers
 npm run test:slow    # 1,000 instances per preset, measured against the published rates
 npm run test:a11y    # WCAG 2.1 AA axe gate + the claims suite (builds first)
 npm run test:mutation # applies each recorded mutation and judges whether it was killed
+npm run test:challenge-mutations # the Challenge's deliberate mistakes, each caught by its named test
 ```
 
 ## Related Demos
@@ -84,7 +99,8 @@ npm run test:mutation # applies each recorded mutation and judges whether it was
 
 ## Build & Verify
 
-- **116 unit tests** (Vitest, colocated under `src/**/*.test.ts`), run in CI on every push and before every merge.
+- **129 unit tests** (Vitest, colocated under `src/**/*.test.ts`), run in CI on every push and before every merge. Eleven of them are the Challenge's game rules in [`src/challenge/tropical-key.test.ts`](src/challenge/tropical-key.test.ts).
+- **The Challenge** — 15 Python kit tests (`npm run test:python`, part of `npm test`), 18 browser tests in [`e2e/challenge.spec.ts`](e2e/challenge.spec.ts) (their own Playwright project, run by `npx playwright test`), and 39 deliberate mistakes in [`scripts/challenge-mutations.mjs`](scripts/challenge-mutations.mjs), each of which a named unit test must catch (`npm run test:challenge-mutations`).
 - **Spec known-answer vectors** — [`src/tropical/fixtures.ts`](src/tropical/fixtures.ts) carries the `3×3` matrix printed in Kotov and Ushakov section 2 together with its four printed tropical powers `A^⊗2` … `A^⊗5`, and [`tropical.test.ts`](src/tropical/tropical.test.ts) reproduces all four. Those values came from the publication, not from this code.
 - **Two worked instances, derived independently of this implementation** — every expected matrix for both (`A ⊗ B`, `B ⊗ A`, `p₁(A)`, `p₂(B)`, `U`, `V`, `K`, and the heuristic's `(i, j, c)`) is asserted in [`protocol.test.ts`](src/tropical/protocol.test.ts) and [`attacks.test.ts`](src/tropical/attacks.test.ts). One is where the heuristic succeeds; the other is where it finds nothing and the general attack succeeds.
 - **The constant term, pinned both ways** — the paper's polynomial sums run from `i = 0`. One test asserts that dropping it changes `U`, `V` and `K` on the second instance, and another asserts it changes *nothing* on the first — which is why one worked example cannot settle the question, and why the mutation that drops it is recorded against the second.

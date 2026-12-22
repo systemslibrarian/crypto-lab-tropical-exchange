@@ -61,12 +61,12 @@ body {
   padding: 0 clamp(0.9rem, 3vw, 2rem) 3rem;
 }
 
-#app a {
+#app a:where(:not(#challenge *)) {
   color: var(--accent-text);
   text-decoration: underline; /* a persistent underline, not colour alone */
   text-underline-offset: 2px;
 }
-#app code {
+#app code:where(:not(#challenge *)) {
   font-family: var(--mono);
 }
 #app :is(button, input, textarea, summary, [tabindex]):focus-visible {
@@ -412,7 +412,7 @@ textarea.mono-input { resize: vertical; }
 .pill-ok { background: color-mix(in oklab, var(--ok) 18%, var(--surface)); color: var(--text); border-color: var(--ok); }
 .pill-bad { background: color-mix(in oklab, var(--bad) 18%, var(--surface)); color: var(--text); border-color: var(--bad); }
 
-#app summary { cursor: pointer; font-weight: 600; }
+#app summary:where(:not(#challenge *)) { cursor: pointer; font-weight: 600; }
 .learner-check, .disclosure {
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -471,3 +471,47 @@ textarea.mono-input { resize: vertical; }
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+.challenge-callout {
+  background: color-mix(in oklab, var(--accent) 6%, transparent);
+  border-radius: var(--radius);
+}
+.challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent-text);
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: var(--border);
+  --student-border: var(--border);
+  --student-border-strong: var(--control-border);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-muted);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: var(--surface-2);
+  --student-ok: var(--ok-text);
+  --student-ok-bg: color-mix(in oklab, var(--ok) 16%, var(--surface));
+  --student-ok-ink: var(--text);
+  --student-warning: var(--alarm-text);
+  --student-warning-bg: color-mix(in oklab, var(--alarm) 20%, var(--surface));
+  --student-alarm: var(--bad-text);
+  --student-alarm-bg: color-mix(in oklab, var(--bad) 15%, var(--surface));
+  --student-alarm-ink: var(--text);
+  --student-mono: var(--mono);
+  --student-display: var(--sans);
+  box-sizing: border-box;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  /* Clears the sticky top bar when a link or a shared program scrolls the panel into view. */
+  scroll-margin-top: 5rem;
+}
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }

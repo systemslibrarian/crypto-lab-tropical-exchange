@@ -1,0 +1,244 @@
+{
+  "recordedAt": "2026-12-22T20:30:43.986Z",
+  "testFile": "src/challenge/tropical-key.test.ts",
+  "sourceSha256": "850534572bbbb91f0dc37ec1ed3b726896c25e6a3188fff5ff9bb81d6ad5faa5",
+  "baselineArtifactSha256": "da41e97eab03762597fad3c05a0c920cbac7c78759dfdc2b62cf9922c0ec67d0",
+  "restoredArtifactSha256": "da41e97eab03762597fad3c05a0c920cbac7c78759dfdc2b62cf9922c0ec67d0",
+  "mutations": [
+    {
+      "name": "X ⊗ Y need not equal U",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "187f4d4a35502b1005dc995b1c1be697eacf1e82a34d5af7380bb20bae5585e6",
+      "failedTest": "needs X ⊗ Y = U, X commuting with A, Y commuting with B and the shared key, each on its own"
+    },
+    {
+      "name": "X need not commute with A",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "8734a025a9f2277fca15135a9699ad90d9f1c2fef3e87f3c3e989791b7af3057",
+      "failedTest": "needs X ⊗ Y = U, X commuting with A, Y commuting with B and the shared key, each on its own"
+    },
+    {
+      "name": "Y need not commute with B",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "73eb9633af9158cbf094e81200bfbe41dbee46ff5cc9e6f15779875c5844c519",
+      "failedTest": "needs X ⊗ Y = U, X commuting with A, Y commuting with B and the shared key, each on its own"
+    },
+    {
+      "name": "the key need not match",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "21dab32e68fdef8d9c3fd76e286d53b522dbb9d2d944e7791a1c8760c7c90275",
+      "failedTest": "needs X ⊗ Y = U, X commuting with A, Y commuting with B and the shared key, each on its own"
+    },
+    {
+      "name": "a matrix equal to U is never accepted as X",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "51a1f747605a048ba1581cdb6234f64942e27634384fbe9bdc6a4dedf7b6b0c3",
+      "failedTest": "counts the trivial split as a win when U itself commutes with A, as the card says"
+    },
+    {
+      "name": "only the key is checked",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "9aabe5f9a79211c2991967cc0c603ab2080782b13785cbc20b9482f56f97bcf7",
+      "failedTest": "does not count U ⊗ V as a recovered key, even in an exchange where it equals the key"
+    },
+    {
+      "name": "the key is compared with U instead of the shared key",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "6b91eda7ad780ce407382d8c2634ad0553e81a2bd9bacc347ad979e6d043ac2b",
+      "failedTest": "accepts the fixture’s own answers: the scan split and the general attack’s coefficients"
+    },
+    {
+      "name": "giving up counts as a win",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "1d96f3c7c95edcb68d6f93d3b9db9c9255a7c11f7f607cf62a4b1a59409aabaa",
+      "failedTest": "needs X ⊗ Y = U, X commuting with A, Y commuting with B and the shared key, each on its own"
+    },
+    {
+      "name": "an empty answer is not read as giving up",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "dbd1dccf21d5ffcd4a69eeddf9475d5e38a322094e08b221b3b884d1615b7407",
+      "failedTest": "reads key, X and Y strictly and stops the game on a wrong type, a bad entry or misuse of info()"
+    },
+    {
+      "name": "a fourth matrix is accepted",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "b588e6a6e8838bbc4860dc52c844e5d8b6c8800f1a91ad8896ecda7675513f52",
+      "failedTest": "reads key, X and Y strictly and stops the game on a wrong type, a bad entry or misuse of info()"
+    },
+    {
+      "name": "a matrix may have too few rows",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "753d5218569be071c448b6fdc75e97f35aa28eec5ea0a1bb3855a2c617196a99",
+      "failedTest": "reads key, X and Y strictly and stops the game on a wrong type, a bad entry or misuse of info()"
+    },
+    {
+      "name": "a row may be too long",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "d7b8476f743c257df7339ef9d5fde4c62e1c305a23c1940b5a478b90f00cf9d3",
+      "failedTest": "reads key, X and Y strictly and stops the game on a wrong type, a bad entry or misuse of info()"
+    },
+    {
+      "name": "a matrix may have too many rows",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "0f168321266ffb1e120e8b4c838e6ab92ac7afb9115ca824950d58b82f97dd9c",
+      "failedTest": "reads key, X and Y strictly and stops the game on a wrong type, a bad entry or misuse of info()"
+    },
+    {
+      "name": "a row may be too short",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "485f13c6188600530d74f47789fba60b21228db8bd48cf085b472e7af35baa74",
+      "failedTest": "reads key, X and Y strictly and stops the game on a wrong type, a bad entry or misuse of info()"
+    },
+    {
+      "name": "X and Y are swapped when the answer is read",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "526084fa8d9891506208a1dcc7b04421d002fb0befc378d010c665bc95e97cbe",
+      "failedTest": "reads key, X and Y strictly and stops the game on a wrong type, a bad entry or misuse of info()"
+    },
+    {
+      "name": "entries may be fractions",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "aa65dcecc530d31f1128e51def57c8b0065dcb8da2e9e4c5b138f8db23de4314",
+      "failedTest": "reads key, X and Y strictly and stops the game on a wrong type, a bad entry or misuse of info()"
+    },
+    {
+      "name": "entries may be text or True",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "3f8ad92477df98ac4ad7eb1a22b7250c2df0d795dc8e19799b8ed7754d470064",
+      "failedTest": "reads key, X and Y strictly and stops the game on a wrong type, a bad entry or misuse of info()"
+    },
+    {
+      "name": "the entry bound is not checked",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "5eac4ad0a9e1e55fb7c8d779d3d22c5ad0d1d91531b51bc03c2b3b52de8ac710",
+      "failedTest": "reads key, X and Y strictly and stops the game on a wrong type, a bad entry or misuse of info()"
+    },
+    {
+      "name": "the entry bound is wider than the page says",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "9241b9e185b1cce940f48112245908998d23dcfe7d1a10cd35a97e85fd132f16",
+      "failedTest": "pins the presets, the free calls, the entry bound and exactly what info() discloses"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "b8ada8bd09c0195bb6bad0de9e770dbe158514634d6dd6affd708b75b5d28b43",
+      "failedTest": "reads key, X and Y strictly and stops the game on a wrong type, a bad entry or misuse of info()"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "fb0ea29472733fbfbb6104e1f3cb3bdef413e8dd78a3baa3b9575e7eb1c78e4d",
+      "failedTest": "pins the presets, the free calls, the entry bound and exactly what info() discloses"
+    },
+    {
+      "name": "the game allows one free call more than its limit",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "6aa6ed32611abb0f945b4bc8df83888d8a4816c3f1b39e09a07c12f70bedbbd2",
+      "failedTest": "reads key, X and Y strictly and stops the game on a wrong type, a bad entry or misuse of info()"
+    },
+    {
+      "name": "info() gives B in place of A",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "fb37ea93547bbb4784c4a8a0995a1883fb498e85b30a8cc835e2369565ac4138",
+      "failedTest": "pins the presets, the free calls, the entry bound and exactly what info() discloses"
+    },
+    {
+      "name": "info() gives U in place of V",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "997b38d4c2e72661cd28d2207582dc102eec215bd3b3c4e0d51aef2331166c0f",
+      "failedTest": "pins the presets, the free calls, the entry bound and exactly what info() discloses"
+    },
+    {
+      "name": "info() hides the degree bound",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "c2436a6d630996f989c2da398d62b27106194f340d7e0fb887277b5d208c8608",
+      "failedTest": "pins the presets, the free calls, the entry bound and exactly what info() discloses"
+    },
+    {
+      "name": "info() also hands out the key",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "c3bab424d7d5750d792bb412c65e917a46407f7118d70f6d4ffd91227809cf35",
+      "failedTest": "pins the presets, the free calls, the entry bound and exactly what info() discloses"
+    },
+    {
+      "name": "the general exercise plays the designers’ parameters",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "a866f8653e9872adbf4a9e6fdba067f4fc06aed9ac7139b1c59dcf042c213acd",
+      "failedTest": "draws new matrices and new secrets for every game"
+    },
+    {
+      "name": "the scan exercise plays the non-negative parameters",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "415aea192b86e267941d128a2a7b8c2bea4369a1b5e84c2b9f4dafda2d4f6036",
+      "failedTest": "draws new matrices and new secrets for every game"
+    },
+    {
+      "name": "every game replays the first exchange",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "1fee6754aaf9c71f1d48f62e60641907db5c58cfc5cd0ea20662ad9cdc16db04",
+      "failedTest": "draws new matrices and new secrets for every game"
+    },
+    {
+      "name": "the missing constant is reported with the wrong sign",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "c5e6b28932e0af45488f1a89b3bf72e328f93e7a6efb05892451e12ed458f2ec",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a constant is reported when the cells are off by different amounts",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "74ddb9a02dff02018743cc2bc92e18d2e054531a570636b34fb36dfdaa643655",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the product is reported wrong in every cell",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "5e016903fd6a49d19bdd2f842cc72200e76a4d691e3fcda70c608e7689c6d5ba",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the count for X compares X with B",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "3531e6a7066066e1990f92e9b007f013f70861a6512b7cb12994ef10c1707b06",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the count for Y compares Y with A",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "786b9c262b6c1ce3673fb43f1c7920fcf446f2f348080a13e10ce184245a7da0",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the cell count is wrong",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "bce2c44a009523cdf3b9341c992c03d085348cd70d26a2eebfb3a58c66a02568",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the key message names the wrong order",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "f95c496adb78621de7304974fd871f20f61551fce67f66203828342ef3b14f65",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record swaps Alice’s degrees",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "8edafef353479b18f1569a7dfe7f827f051fa57a5065d67b77ea1e0a1f965814",
+      "failedTest": "records what was checked, the parameters and the secret degrees after the game"
+    },
+    {
+      "name": "the record names the parameters by their id",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "4ff81d20f44063d042b30f41e426167bed4821ca07f68696acc385c206851a88",
+      "failedTest": "records what was checked, the parameters and the secret degrees after the game"
+    },
+    {
+      "name": "a lost game is reported as recovered",
+      "file": "src/challenge/tropical-key.ts",
+      "artifactSha256": "8063d8e24b936bccd5a556f9c4091061d70bfdf971b2d03f558625c4451e89a4",
+      "failedTest": "names the first thing that went wrong in plain words"
+    }
+  ],
+  "allKilled": true
+}

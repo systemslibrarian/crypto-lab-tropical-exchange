@@ -13,3 +13,4 @@ CRYPTO-LAB-TEMPLATE*.md
 
 .vitest/
 mutation-report-*.json
+__pycache__/

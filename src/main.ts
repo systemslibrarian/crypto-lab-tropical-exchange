@@ -5,6 +5,7 @@ import { renderHeuristicPanel } from './ui/heuristicPanel.js';
 import { renderLimitsPanel } from './ui/limitsPanel.js';
 import { renderGeneralPanel } from './ui/generalPanel.js';
 import { renderTrialsPanel } from './ui/trialsPanel.js';
+import { mountTropicalExchangeChallenge } from './student-challenge.js';
 
 /**
  * Six exhibits, each rendered lazily on first activation.
@@ -20,7 +21,17 @@ import { renderTrialsPanel } from './ui/trialsPanel.js';
  * added as further entries in this map plus their own panels. Not built here;
  * the page says so.
  */
-type PanelKey = 'algebra' | 'exchange' | 'heuristic' | 'limits' | 'general' | 'trials';
+type PanelKey = 'algebra' | 'exchange' | 'heuristic' | 'limits' | 'general' | 'trials' | 'challenge';
+
+/**
+ * The Challenge tab holds the shared student workspace. It is mounted once, at first activation,
+ * and never drawn again, so a student's program survives a change of tab.
+ */
+function renderChallengePanel(root: HTMLElement): void {
+  const mount = root.querySelector<HTMLElement>('#challenge');
+  if (!mount) throw new Error('Challenge mount point is missing.');
+  mountTropicalExchangeChallenge(mount);
+}
 
 const renderers: Record<PanelKey, (root: HTMLElement) => void> = {
   algebra: renderAlgebraPanel,
@@ -29,6 +40,7 @@ const renderers: Record<PanelKey, (root: HTMLElement) => void> = {
   limits: renderLimitsPanel,
   general: renderGeneralPanel,
   trials: renderTrialsPanel,
+  challenge: renderChallengePanel,
 };
 
 const rendered = new Set<PanelKey>();
@@ -55,10 +67,44 @@ function selectTab(key: PanelKey): void {
   ensureRendered(key);
 }
 
+/** Every address that opens the Challenge: its own name and two older names (shared programs use #share=). */
+const CHALLENGE_HASHES = ['#challenge', '#student-adversary', '#attack-challenge'];
+
+/**
+ * Opening the Challenge tab by hand puts #challenge in the address, so the link can be shared;
+ * opening any other tab takes a Challenge address away again.
+ */
+function openTab(key: PanelKey): void {
+  const base = `${location.pathname}${location.search}`;
+  if (key === 'challenge') {
+    if (location.hash !== '#challenge') history.replaceState(null, '', `${base}#challenge`);
+  } else if (CHALLENGE_HASHES.includes(location.hash) || location.hash.startsWith('#share=')) {
+    history.replaceState(null, '', base);
+  }
+  selectTab(key);
+}
+
+function challengeRequested(): boolean {
+  if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+  }
+  return location.hash === '#challenge' || location.hash.startsWith('#share=');
+}
+
+/** Show the Challenge for a link. A shared program scrolls the panel itself once it has loaded. */
+function openChallengeFromAddress(): boolean {
+  if (!challengeRequested()) return false;
+  selectTab('challenge');
+  if (!location.hash.startsWith('#share=')) {
+    requestAnimationFrame(() => document.getElementById('challenge')?.scrollIntoView({ block: 'start' }));
+  }
+  return true;
+}
+
 function wireTabs(): void {
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab-btn'));
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectTab(tab.dataset.panel as PanelKey));
+    tab.addEventListener('click', () => openTab(tab.dataset.panel as PanelKey));
     // Roving-tabindex arrow-key navigation across the tablist (WAI-ARIA).
     tab.addEventListener('keydown', (event) => {
       let next = -1;
@@ -69,11 +115,14 @@ function wireTabs(): void {
       if (next >= 0) {
         event.preventDefault();
         tabs[next].focus();
-        selectTab(tabs[next].dataset.panel as PanelKey);
+        openTab(tabs[next].dataset.panel as PanelKey);
       }
     });
   });
 }
 
 wireTabs();
-selectTab('algebra');
+if (!openChallengeFromAddress()) selectTab('algebra');
+window.addEventListener('hashchange', () => {
+  openChallengeFromAddress();
+});

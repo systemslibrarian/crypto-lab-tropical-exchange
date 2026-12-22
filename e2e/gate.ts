@@ -235,7 +235,8 @@ export async function boot(page: Page): Promise<void> {
   // ── The page really rendered ────────────────────────────────────────────
   await expect(page.locator('main')).toHaveCount(1);
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('.tab-btn')).toHaveCount(6);
+  // Six exhibits and the student Challenge, which is the last tab.
+  await expect(page.locator('.tab-btn')).toHaveCount(7);
 
   // The shared skip link points at an id that exists. axe's skip-link rule is
   // best-practice, not WCAG-tagged, so `withTags` never runs it — a skip link
@@ -261,6 +262,9 @@ export async function boot(page: Page): Promise<void> {
     // activation, and "empty" is the tell that a renderer threw.
     await expect(page.locator(`#panel-${id}`)).toBeEmpty();
   }
+  // The Challenge tab holds only its mount point until it is first opened.
+  await expect(page.locator('#panel-challenge')).toBeHidden();
+  await expect(page.locator('#panel-challenge #challenge')).toBeEmpty();
 
   // ── Shipped defaults, as SHAPES ─────────────────────────────────────────
   // Four cell buttons on the arithmetic panel, exactly one of them pressed.
@@ -815,4 +819,21 @@ export async function driveAllStates(page: Page, label: string): Promise<void> {
   await page.locator('#panel-exchange .table-wrap').first().focus();
   await expect(page.locator('#panel-exchange .table-wrap').first()).toBeFocused();
   await scanAt('a matrix scroll region focused — the keyboard route into a scroller');
+
+  // ── The Challenge: every folded part open, once with a finished batch and once with a run that
+  // stopped on an error. Neither program prints, so the shared output box stays hidden.
+  await page.getByRole('tab', { name: 'Challenge' }).click();
+  await expect(page.locator('#tab-challenge')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#challenge .challenge-title-row')).toBeVisible();
+  await scanAt('Challenge: the panel as it opens');
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-completed')).toHaveText('10');
+  await scanAt('Challenge: a finished batch of the worked scan, every disclosure open');
+  await page.locator('#student-code').fill('def recover(oracle) -> tuple[list, list, list]:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge: a run that stopped on an error');
 }
