@@ -20,6 +20,68 @@
       "catalogRowAtCheck": 15522,
       "citation": "Dima Grigoriev, Vladimir Shpilrain. Tropical Cryptography. Communications in Algebra 42(6), pp. 2624–2632, 2014.",
       "editionNote": "The visible citation selects the 2014 journal edition. The catalog identity is the 2013 ePrint 2013/012 version of the same work; the versions are distinguished."
+    },
+    {
+      "doi": "10.1515/jmc-2016-0064",
+      "title": "Analysis of a key exchange protocol based on tropical matrix algebra",
+      "authors": [
+        "Matvei Kotov",
+        "Alexander Ushakov"
+      ],
+      "year": 2018,
+      "publisher": "De Gruyter",
+      "venue": "Journal of Mathematical Cryptology 12(3), pp. 137–141",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1515/jmc-2016-0064",
+      "catalogId": "EP2015-0852",
+      "citation": "Matvei Kotov, Alexander Ushakov. Analysis of a key exchange protocol based on tropical matrix algebra. Journal of Mathematical Cryptology 12(3), pp. 137–141, 2018.",
+      "checkedUtc": "2026-12-23",
+      "editionNote": "The visible citation selects the 2018 journal edition. The catalog identity is the 2015 ePrint 2015/852 version of the same work, which the README's Sources section cites."
+    },
+    {
+      "doi": "10.3390/jcp5040082",
+      "title": "Attacking Tropical Stickel Protocol by MILP and Heuristic Optimization Techniques",
+      "authors": [
+        "Sulaiman Alhussaini",
+        "Sergeĭ Sergeev"
+      ],
+      "year": 2025,
+      "publisher": "Multidisciplinary Digital Publishing Institute",
+      "venue": "Journal of Cybersecurity and Privacy 5(4), article 82",
+      "metadataSource": "https://api.openalex.org/works/doi:10.3390/jcp5040082",
+      "catalogId": "CL8988",
+      "citation": "Sulaiman Alhussaini, Sergeĭ Sergeev. Attacking Tropical Stickel Protocol by MILP and Heuristic Optimization Techniques. Journal of Cybersecurity and Privacy 5(4), article 82, 2025.",
+      "checkedUtc": "2026-12-23",
+      "editionNote": "The catalog row is dated 2024; OpenAlex dates the journal publication 2025, the year the visible citation uses."
+    },
+    {
+      "doi": "10.21136/am.2020.0325-19",
+      "title": "Modifying the tropical version of Stickel's key exchange protocol",
+      "authors": [
+        "Any Muanalifah",
+        "Sergeĭ Sergeev"
+      ],
+      "year": 2020,
+      "publisher": "Springer Science+Business Media",
+      "venue": "Applications of Mathematics 65(6), pp. 727–753",
+      "metadataSource": "https://api.openalex.org/works/doi:10.21136/am.2020.0325-19",
+      "catalogId": "EP2019-0882",
+      "citation": "Any Muanalifah, Sergeĭ Sergeev. Modifying the tropical version of Stickel's key exchange protocol. Applications of Mathematics 65(6), pp. 727–753, 2020.",
+      "checkedUtc": "2026-12-23",
+      "editionNote": "The catalog identity is the 2019 ePrint version; the visible citation selects the 2020 journal edition."
+    },
+    {
+      "doi": "10.1515/jmc.2011.003",
+      "title": "Cryptanalysing variants of Stickel's key agreement scheme",
+      "authors": [
+        "Ciarán Mullan"
+      ],
+      "year": 2011,
+      "publisher": "De Gruyter",
+      "venue": "Journal of Mathematical Cryptology 4(4), pp. 365–373",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1515/jmc.2011.003",
+      "catalogId": "CL20033",
+      "citation": "Ciarán Mullan. Cryptanalysing variants of Stickel's key agreement scheme. Journal of Mathematical Cryptology 4(4), pp. 365–373, 2011.",
+      "checkedUtc": "2026-12-23"
     }
   ]
 }

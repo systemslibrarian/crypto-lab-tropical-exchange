@@ -212,13 +212,31 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and implementation references for the components named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
       <li><strong>Original tropical construction.</strong> Dima Grigoriev, Vladimir Shpilrain. Tropical Cryptography. Communications in Algebra 42(6), pp. 2624–2632, 2014. <a href="https://doi.org/10.1080/00927872.2013.766827" target="_blank" rel="noopener noreferrer">doi:10.1080/00927872.2013.766827</a>. The 2014 journal publication of the tropical-algebra cryptographic constructions.</li>
+      <li><strong>Attack on the tropical exchange.</strong> Matvei Kotov, Alexander Ushakov. Analysis of a key exchange protocol based on tropical matrix algebra. Journal of Mathematical Cryptology 12(3), pp. 137–141, 2018. <a href="https://doi.org/10.1515/jmc-2016-0064" target="_blank" rel="noopener noreferrer">doi:10.1515/jmc-2016-0064</a>. Shows that the exchange from section 2 of the design paper is not secure; its two attacks are the scan of Exhibits 3 and 4 and the cover attack of Exhibit 5, which Exhibit 6 and the Challenge measure again.</li>
+      <li><strong>Attack without the covering problem.</strong> Sulaiman Alhussaini, Sergeĭ Sergeev. Attacking Tropical Stickel Protocol by MILP and Heuristic Optimization Techniques. Journal of Cybersecurity and Privacy 5(4), article 82, 2025. <a href="https://doi.org/10.3390/jcp5040082" target="_blank" rel="noopener noreferrer">doi:10.3390/jcp5040082</a>. Attacks the tropical Stickel protocol as a mixed integer linear program and by heuristic global optimisation, avoiding the search over minimal covers whose worst-case time grows exponentially with the polynomial degree, the limit this lab notes for the cover search of Exhibit 5.</li>
+      <li><strong>Modified protocols and the generalised attack.</strong> Any Muanalifah, Sergeĭ Sergeev. Modifying the tropical version of Stickel&#39;s key exchange protocol. Applications of Mathematics 65(6), pp. 727–753, 2020. <a href="https://doi.org/10.21136/am.2020.0325-19" target="_blank" rel="noopener noreferrer">doi:10.21136/am.2020.0325-19</a>. Proposes modifications of the tropical Stickel protocol that use other commuting matrices, then generalises the Kotov–Ushakov attack and discusses applying it to each of them, a look past the one protocol this lab implements.</li>
+      <li><strong>Linear-algebra attack on Stickel variants.</strong> Ciarán Mullan. Cryptanalysing variants of Stickel&#39;s key agreement scheme. Journal of Mathematical Cryptology 4(4), pp. 365–373, 2011. <a href="https://doi.org/10.1515/jmc.2011.003" target="_blank" rel="noopener noreferrer">doi:10.1515/jmc.2011.003</a>. Shows that variants of Stickel&#39;s scheme on matrices over a finite field, with keys built from polynomials in matrices, fall to a linear-algebra attack, the kind of attack the design paper moved to tropical matrices to avoid.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-lll-break/">LLL Break</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/">GGH Trapdoor</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-agreeing-in-public/">Agreeing in Public</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/">DH MITM</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer">
         <p class="footer-links">

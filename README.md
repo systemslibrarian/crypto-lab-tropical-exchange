@@ -90,13 +90,6 @@ npm run test:mutation # applies each recorded mutation and judges whether it was
 npm run test:challenge-mutations # the Challenge's deliberate mistakes, each caught by its named test
 ```
 
-## Related Demos
-
-- [crypto-lab-lll-break](https://systemslibrarian.github.io/crypto-lab-lll-break/) — Merkle–Hellman knapsack encryption and the lattice reduction that breaks it: the same shape of story, a scheme whose hard problem was not the problem its keys posed.
-- [crypto-lab-ggh-trapdoor](https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/) — another broken proposal, where the gap between the assumed problem and the generated instance is again where the attack lives.
-- [crypto-lab-agreeing-in-public](https://systemslibrarian.github.io/crypto-lab-agreeing-in-public/) — the plain-language introduction to what a key exchange is for, if the protocol here is your first.
-- [crypto-lab-diffie-hellman-mitm](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/) — a key exchange that is sound, and what still goes wrong without authentication.
-
 ## Build & Verify
 
 - **129 unit tests** (Vitest, colocated under `src/**/*.test.ts`), run in CI on every push and before every merge. Eleven of them are the Challenge's game rules in [`src/challenge/tropical-key.test.ts`](src/challenge/tropical-key.test.ts).
@@ -136,18 +129,35 @@ The authors of the attack published their own GAP implementation alongside the p
 
 The constraint system here is decided by Bellman–Ford over difference constraints rather than by the simplex method the paper used. Substituting `wⱼ = −yⱼ` makes every constraint a difference constraint, so the system is a shortest-path problem on `2(D+1)` nodes — 22 at the protocol's own degree bound — feasible exactly when the graph has no negative cycle, and the distances are themselves an integer solution. No linear-programming library is involved.
 
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original tropical construction.** Dima Grigoriev, Vladimir Shpilrain. Tropical Cryptography. Communications in Algebra 42(6), pp. 2624–2632, 2014. [doi:10.1080/00927872.2013.766827](https://doi.org/10.1080/00927872.2013.766827). The 2014 journal publication of the tropical-algebra cryptographic constructions.
+- **Attack on the tropical exchange.** Matvei Kotov, Alexander Ushakov. Analysis of a key exchange protocol based on tropical matrix algebra. Journal of Mathematical Cryptology 12(3), pp. 137–141, 2018. [doi:10.1515/jmc-2016-0064](https://doi.org/10.1515/jmc-2016-0064). Shows that the exchange from section 2 of the design paper is not secure; its two attacks are the scan of Exhibits 3 and 4 and the cover attack of Exhibit 5, which Exhibit 6 and the Challenge measure again.
+- **Attack without the covering problem.** Sulaiman Alhussaini, Sergeĭ Sergeev. Attacking Tropical Stickel Protocol by MILP and Heuristic Optimization Techniques. Journal of Cybersecurity and Privacy 5(4), article 82, 2025. [doi:10.3390/jcp5040082](https://doi.org/10.3390/jcp5040082). Attacks the tropical Stickel protocol as a mixed integer linear program and by heuristic global optimisation, avoiding the search over minimal covers whose worst-case time grows exponentially with the polynomial degree, the limit this lab notes for the cover search of Exhibit 5.
+- **Modified protocols and the generalised attack.** Any Muanalifah, Sergeĭ Sergeev. Modifying the tropical version of Stickel's key exchange protocol. Applications of Mathematics 65(6), pp. 727–753, 2020. [doi:10.21136/am.2020.0325-19](https://doi.org/10.21136/am.2020.0325-19). Proposes modifications of the tropical Stickel protocol that use other commuting matrices, then generalises the Kotov–Ushakov attack and discusses applying it to each of them, a look past the one protocol this lab implements.
+- **Linear-algebra attack on Stickel variants.** Ciarán Mullan. Cryptanalysing variants of Stickel's key agreement scheme. Journal of Mathematical Cryptology 4(4), pp. 365–373, 2011. [doi:10.1515/jmc.2011.003](https://doi.org/10.1515/jmc.2011.003). Shows that variants of Stickel's scheme on matrices over a finite field, with keys built from polynomials in matrices, fall to a linear-algebra attack, the kind of attack the design paper moved to tropical matrices to avoid.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`, and the related demos below share `src/related.json`. Run `npm run reading:write` after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [LLL Break](https://systemslibrarian.github.io/crypto-lab-lll-break/)
+- [GGH Trapdoor](https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/)
+- [Agreeing in Public](https://systemslibrarian.github.io/crypto-lab-agreeing-in-public/)
+- [DH MITM](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
 ---
 
 *One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
-## Further reading
-
-<!-- BEGIN GENERATED FURTHER READING -->
-
-- **Original tropical construction.** Dima Grigoriev, Vladimir Shpilrain. Tropical Cryptography. Communications in Algebra 42(6), pp. 2624–2632, 2014. [doi:10.1080/00927872.2013.766827](https://doi.org/10.1080/00927872.2013.766827). The 2014 journal publication of the tropical-algebra cryptographic constructions.
-
-<!-- END GENERATED FURTHER READING -->
-
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

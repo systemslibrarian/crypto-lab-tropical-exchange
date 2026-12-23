@@ -6,5 +6,37 @@
     "checkedUtc": "2026-12-21",
     "label": "Original tropical construction",
     "note": "The 2014 journal publication of the tropical-algebra cryptographic constructions."
+  },
+  {
+    "doi": "10.1515/jmc-2016-0064",
+    "citation": "Matvei Kotov, Alexander Ushakov. Analysis of a key exchange protocol based on tropical matrix algebra. Journal of Mathematical Cryptology 12(3), pp. 137–141, 2018.",
+    "catalogId": "EP2015-0852",
+    "checkedUtc": "2026-12-23",
+    "label": "Attack on the tropical exchange",
+    "note": "Shows that the exchange from section 2 of the design paper is not secure; its two attacks are the scan of Exhibits 3 and 4 and the cover attack of Exhibit 5, which Exhibit 6 and the Challenge measure again."
+  },
+  {
+    "doi": "10.3390/jcp5040082",
+    "citation": "Sulaiman Alhussaini, Sergeĭ Sergeev. Attacking Tropical Stickel Protocol by MILP and Heuristic Optimization Techniques. Journal of Cybersecurity and Privacy 5(4), article 82, 2025.",
+    "catalogId": "CL8988",
+    "checkedUtc": "2026-12-23",
+    "label": "Attack without the covering problem",
+    "note": "Attacks the tropical Stickel protocol as a mixed integer linear program and by heuristic global optimisation, avoiding the search over minimal covers whose worst-case time grows exponentially with the polynomial degree, the limit this lab notes for the cover search of Exhibit 5."
+  },
+  {
+    "doi": "10.21136/am.2020.0325-19",
+    "citation": "Any Muanalifah, Sergeĭ Sergeev. Modifying the tropical version of Stickel's key exchange protocol. Applications of Mathematics 65(6), pp. 727–753, 2020.",
+    "catalogId": "EP2019-0882",
+    "checkedUtc": "2026-12-23",
+    "label": "Modified protocols and the generalised attack",
+    "note": "Proposes modifications of the tropical Stickel protocol that use other commuting matrices, then generalises the Kotov–Ushakov attack and discusses applying it to each of them, a look past the one protocol this lab implements."
+  },
+  {
+    "doi": "10.1515/jmc.2011.003",
+    "citation": "Ciarán Mullan. Cryptanalysing variants of Stickel's key agreement scheme. Journal of Mathematical Cryptology 4(4), pp. 365–373, 2011.",
+    "catalogId": "CL20033",
+    "checkedUtc": "2026-12-23",
+    "label": "Linear-algebra attack on Stickel variants",
+    "note": "Shows that variants of Stickel's scheme on matrices over a finite field, with keys built from polynomials in matrices, fall to a linear-algebra attack, the kind of attack the design paper moved to tropical matrices to avoid."
   }
 ]
