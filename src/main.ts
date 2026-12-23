@@ -104,7 +104,13 @@ function openChallengeFromAddress(): boolean {
 function wireTabs(): void {
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab-btn'));
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => openTab(tab.dataset.panel as PanelKey));
+    // A click shows the panel and brings its top to rest just under the sticky top bar
+    // (scroll-margin-top on .panel). The arrow keys below do not scroll, so the focused tab stays in view.
+    tab.addEventListener('click', () => {
+      const key = tab.dataset.panel as PanelKey;
+      openTab(key);
+      panelEl(key).scrollIntoView({ block: 'start' });
+    });
     // Roving-tabindex arrow-key navigation across the tablist (WAI-ARIA).
     tab.addEventListener('keydown', (event) => {
       let next = -1;

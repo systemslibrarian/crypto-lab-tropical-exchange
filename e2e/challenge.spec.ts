@@ -107,7 +107,8 @@ test('the scan from the first exercise almost never wins at non-negative entries
 test('Challenge is the last tab, keeps the program across tabs and puts #challenge in the address', async ({ page }) => {
   await page.goto('.');
   const tabs = page.getByRole('tab');
-  await expect(tabs.last()).toHaveText('Challenge');
+  // The tab shows its strip number (07, aria-hidden) above the title; its name is the title alone.
+  await expect(tabs.last()).toHaveAccessibleName('Challenge');
   await expect(tabs.last()).toHaveAttribute('aria-controls', 'panel-challenge');
   await expect(page.locator('#panel-challenge')).toHaveAttribute('aria-labelledby', 'tab-challenge');
   await expect(page.locator('#panel-challenge #challenge')).toHaveCount(1);

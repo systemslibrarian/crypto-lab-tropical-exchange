@@ -103,35 +103,64 @@ body {
 .cl-hero-sub { color: var(--accent-text); }
 .cl-hero-why-label { color: var(--accent-text); }
 
-/* ---------- tabs ---------- */
-.tabs { margin: 0.5rem 0 1.25rem; }
-.tab-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 0.5rem;
+/* ---------- exhibit strip ----------
+   The tab list, one numbered cell per exhibit (audits/_MASTER-TEMPLATE.md 3.1a).
+   --strip-line is the cell boundary, --control-border here: 4.14:1 against the
+   page, 3.85:1 against a cell and 3.44:1 against a hovered cell. The cell lines
+   are real borders, not box-shadows, because e2e/nontext.ts reads a control's
+   edge from its border: each cell draws its own top and left line, and the list
+   draws the right and bottom edge. */
+.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0; }
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
 }
-.tab-btn {
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-top: 1px solid var(--strip-line);
+  border-left: 1px solid var(--strip-line);
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
   font: inherit;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-dim);
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  padding: 0.45rem 0.8rem;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
-/* The hover fill needs an edge of its own: hover persists after a click, and a
-   --surface-2 fill alone is about 1.2:1 against the page (SC 1.4.11). */
-.tab-btn:hover { color: var(--text); background: var(--surface-2); border-color: var(--control-border); }
-/* The active tab's border is --accent-ink, not --accent: painting the border
-   the same colour as the fill leaves the control no edge of its own. */
-.tab-btn.active { color: var(--accent-ink); background: var(--accent); border-color: var(--accent-ink); }
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+/* Inside the cell: the list clips with overflow: hidden, so the page's outset focus ring would be cut off. */
+#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent-text); }
+@media (max-width: 760px) {
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 
 /* ---------- panels ---------- */
-.panel { animation: fade 0.2s ease; }
+/* A tab click brings the panel's top to rest just under the sticky top bar. */
+.panel { animation: fade 0.2s ease; scroll-margin-top: 5rem; }
 .panel-intro h2 { font-size: 1.35rem; margin: 0 0 0.5rem; }
 .panel-intro p { color: var(--text-dim); margin: 0 0 0.6rem; max-width: 70ch; }
 
@@ -428,17 +457,6 @@ textarea.mono-input { resize: vertical; }
 .check-explain { margin: 0; font-size: 0.88rem; color: var(--text-dim); }
 .disclosure-body p { margin: 0; font-size: 0.9rem; color: var(--text-dim); }
 
-/* ---------- footer ---------- */
-.scripture-footer {
-  margin-top: 2.5rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--border);
-  color: var(--text-dim);
-  font-size: 0.85rem;
-}
-.scripture-footer p { margin: 0.4rem 0; }
-.footer-links a { color: var(--accent-text); }
-
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
 /* Reduced motion cancels the panel animation. `fade` starts at opacity 0 and
@@ -455,22 +473,41 @@ textarea.mono-input { resize: vertical; }
   #app .btn, #app .tab-btn, #app .check-opt { min-height: 44px; }
 }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* ---------- the end of the page: Further reading, Related demos, footer ----------
+   All three sit in #app's column after <main> (audits/_MASTER-TEMPLATE.md 3.3). */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--surface);
-  color: var(--text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
-#further-reading li + li { margin-top: 0.9rem; }
-#further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+/* #app scopes the page's link rule, so this one is scoped the same way to apply. */
+#app .related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+#app .related-demos a:hover,
+#app .related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
 
 /* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
 .challenge-callout {
